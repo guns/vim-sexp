@@ -2581,7 +2581,7 @@ function! s:get_visual_end_mark()
     " plugin is not designed to handle this, so return last col position on end line
     " instead.
     let pos = getpos("'>")
-    if pos[2] == v:maxcol
+    if pos[2] == (exists('v:maxcol') ? v:maxcol : s:MAXCOL)
         " Caveat: max() prevents problems on empty lines, for which both col('.') and
         " col('$') return 1.
         let pos[2] = max([1, col("'>") - 1])
